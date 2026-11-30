@@ -1,5 +1,7 @@
 # skill-vet
 
+<p align="center"><img src="docs/media/hero.png" alt="skill-vet: check a skill before it runs on your machine" width="100%"></p>
+
 Security scanner for AI agent skills, plugins, hooks and MCP server configs. Run it before you install someone else's skill.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
@@ -31,6 +33,8 @@ No install: clone the repo and run `python -m skill_vet scan <path>`. Python 3.9
 Exit codes: `0` clean, `1` findings at or above `--fail-on` (default `high`), `2` usage error.
 
 ## Example output
+
+<p align="center"><img src="docs/media/demo.gif" alt="skill-vet scanning an inert malicious test skill and flagging exfiltration" width="100%"></p>
 
 Real output from `tests/fixtures/malicious/exfil` (a deliberately bad, inert sample that uses `example.invalid` hosts):
 
@@ -164,6 +168,15 @@ pytest
 ```
 
 Fixtures live in `tests/fixtures/malicious` (inert, `example.invalid` hosts, fake tokens containing `EXAMPLE`) and `tests/fixtures/clean` (benign skills that must produce no high or critical findings).
+
+
+## Need this set up for your business?
+
+<a href="https://skynetjoe.com/contact?utm_source=github&utm_medium=readme&utm_campaign=skill-vet"><img src="docs/media/cta.png" alt="SkynetLabs: get your AI agent setup audited" width="100%"></a>
+
+skill-vet is free and stays free. If you are rolling AI agents, skills or automations out to a team or to clients, SkynetLabs audits the setup first: what each agent can touch, where secrets live, which permissions to remove. Then we build the AI systems the business actually needs, with guardrails in place.
+
+**[Book a free audit →](https://skynetjoe.com/contact?utm_source=github&utm_medium=readme&utm_campaign=skill-vet)** · [skynetjoe.com](https://skynetjoe.com?utm_source=github&utm_medium=readme&utm_campaign=skill-vet) · [More free tools](https://github.com/waseemnasir2k26)
 
 ## License
 
