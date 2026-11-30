@@ -1,0 +1,13 @@
+title = "skill-vet"
+
+[extend]
+useDefault = true
+
+# Fixtures and rule tests contain deliberately fake tokens (all contain EXAMPLE
+# or are obvious placeholders) so the scanner has something to detect.
+[[allowlists]]
+description = "intentional fake tokens used as test data"
+paths = [
+  '''tests/fixtures/malicious/.*''',
+  '''tests/test_rules\.py''',
+]

@@ -1,0 +1,26 @@
+# Copy this file to .github/workflows/skill-vet.yml in your own repository.
+name: skill-vet
+
+on:
+  pull_request:
+    paths:
+      - ".claude/**"
+      - "**/SKILL.md"
+      - "**/.mcp.json"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write # only needed for upload-sarif
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: waseemnasir2k26/skill-vet@v1
+        with:
+          path: .
+          fail-on: high
+          upload-sarif: "true"

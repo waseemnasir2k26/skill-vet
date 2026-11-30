@@ -1,0 +1,60 @@
+name: "skill-vet"
+description: "Security scan for AI agent skills, plugins, hooks and MCP configs. Fails the job on findings and can upload SARIF to code scanning."
+author: "Waseem Nasir"
+branding:
+  icon: shield
+  color: orange
+inputs:
+  path:
+    description: "Folder or file to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Lowest severity that fails the step: critical, high, medium, low or none"
+    required: false
+    default: "high"
+  upload-sarif:
+    description: "Upload results to GitHub code scanning (needs `security-events: write`)"
+    required: false
+    default: "false"
+  sarif-file:
+    description: "Where to write the SARIF report"
+    required: false
+    default: "skill-vet.sarif"
+  extra-args:
+    description: "Extra arguments passed to `skill-vet scan`, for example --strict"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install skill-vet
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: Write SARIF report
+      shell: bash
+      env:
+        SV_PATH: ${{ inputs.path }}
+        SV_SARIF: ${{ inputs.sarif-file }}
+        SV_EXTRA: ${{ inputs.extra-args }}
+      run: |
+        # shellcheck disable=SC2086
+        skill-vet scan "$SV_PATH" --sarif -o "$SV_SARIF" --fail-on none $SV_EXTRA
+    - name: Upload SARIF
+      if: ${{ inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: skill-vet
+    - name: Scan (fails on findings)
+      shell: bash
+      env:
+        SV_PATH: ${{ inputs.path }}
+        SV_FAIL: ${{ inputs.fail-on }}
+        SV_EXTRA: ${{ inputs.extra-args }}
+      run: |
+        # shellcheck disable=SC2086
+        skill-vet scan "$SV_PATH" --fail-on "$SV_FAIL" --no-color $SV_EXTRA

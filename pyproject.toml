@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-vet"
+version = "1.0.0"
+description = "Security scanner for AI agent skills (SKILL.md), plugins, hooks and MCP server configs: prompt injection, exfiltration, dangerous commands, over-broad permissions, typosquats, secrets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Waseem Nasir" }]
+keywords = ["security", "claude", "claude-code", "agent-skills", "mcp", "prompt-injection", "sarif", "supply-chain"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+skill-vet = "skill_vet.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/waseemnasir2k26/skill-vet"
+
+[tool.setuptools]
+packages = ["skill_vet", "skill_vet.rules", "skill_vet.report"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

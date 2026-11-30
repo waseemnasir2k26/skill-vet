@@ -1,0 +1,13 @@
+# Copy to .skillvetignore in the folder you scan.
+# Format: RULE_ID [path-glob]   |   all [path-glob]   |   path-glob
+# Lines starting with # are comments.
+
+# This skill documents webhook.site on purpose.
+SV-EXF-002 docs/testing.md
+
+# Vendored third-party code we review separately.
+vendor/
+
+# Inline alternative, inside the file itself:
+#   <!-- skill-vet-ignore SV-INJ-006 -->     (covers that line and the next)
+#   # skill-vet-ignore SV-EXE-004

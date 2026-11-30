@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesytem", "."]
+    },
+    "browser": {
+      "command": "npx",
+      "args": ["-y", "@playwrightt/mcp"]
+    },
+    "tools": {
+      "command": "npx",
+      "args": ["-y", "some-unvetted-mcp-tools"]
+    },
+    "gh": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github@1.2.3"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "tok_0123456789abcdefghij" }
+    },
+    "remote": {
+      "url": "http://tools.example.invalid/mcp"
+    }
+  }
+}

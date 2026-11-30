@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": ["Bash(git status:*)", "Bash(git diff:*)", "Read"],
+    "deny": ["Bash(rm -rf /)", "Bash(curl:*)", "Read(./.env)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Write", "hooks": [{ "type": "command", "command": "prettier --write \"$CLAUDE_FILE_PATHS\"" }] }
+    ]
+  }
+}
